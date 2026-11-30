@@ -1,3 +1,100 @@
 body {
     font-family: 'Noto Sans KR', sans-serif;
 }
+
+.page-title {
+    font-size: 50px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: lightgreen;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.page-subtitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: orange;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* page-subtitle은 h요소(블럭요소)여서 
+    flex선언하고(부모 밑으로 들어가기) justify-content, align-items를 center 설정해야 함. 
+    블럭이 아니면 그냥 text-align: center 해도 됨.*/
+    width: 240px;
+    height: 50px;
+    border: 5px solid orange;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+}
+
+/* 모든 버트느이 기본 모양 */
+.btn {
+    height: 100px;
+    max-width: 500px;
+    /* 500px 이상은 커지지 않도록 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 35px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20px;
+    transition: 0.1s;
+    /* 버튼을 눌렀을 때 움직이는 속도 지정(0.1초) */
+}
+
+/* 주황색 버튼 */
+.btn-orange {
+    background-color: orange;
+    color: white;
+    box-shadow: 0 14px 0 darkorange;
+}
+
+/* 눌림효과 */
+.btn-orange:active {
+    /* 눌렀을 때는 active */
+    box-shadow: 0 14px 0 darkorange;
+    transform: translateY(10px);
+}
+
+/* 초록색 버튼 */
+.btn-green {
+    background-color: mediumseagreen;
+    color: white;
+    box-shadow: 0 14px 0 seagreen;
+}
+
+/* 눌림효과 */
+.btn-green:active {
+    /* 눌렀을 때는 active */
+    box-shadow: 0 14px 0 seagreen;
+    transform: translateY(10px);
+}
+
+/* 회색 버튼 */
+.btn-gray {
+    background-color: whitesmoke;
+    color: dimgray;
+    box-shadow: 0 14px 0 gainsboro;
+}
+
+/* 눌림효과 */
+.btn-gray:active {
+    /* 눌렀을 때는 active */
+    box-shadow: 0 14px 0 gainsboro;
+    transform: translateY(10px);
+}
+
+/* 작은 버튼 */
+.btn-small {
+    max-width: 350px;
+    height: 70px;
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
