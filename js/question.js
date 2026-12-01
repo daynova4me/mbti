@@ -20,11 +20,11 @@ const progressValueEl = document.querySelector(".progress .value")
 // 질문 답을 선택했을 때 이벤트가 발생하도록 처리
 // 이벤트가 발생? => 해당 버튼이 눌리면 정의된 함수가 실행되도록 하는 것
 // 두 개의 choice1, 2가 눌리면 함수가 실행되도록 함.
-choice1El.addEventListener('click', function(){
+choice1El.addEventListener('click', function () {
     // choices의 눌린 색인값 전달
     nextQustion(0)
 })
-choice2El.addEventListener('click', function(){
+choice2El.addEventListener('click', function () {
     // choices의 눌린 색인값 전달
     nextQustion(1)
 })
@@ -34,17 +34,17 @@ choice2El.addEventListener('click', function(){
 let currentNumber = 0
 
 // 질문 출력 영역을 함수로 정의
-function renderQuestion(){
+function renderQuestion() {
     // 현재 질문을 변수로 저장
     const question = questions[currentNumber]
-numberEl.innerHTML = question.number
-questionEl.innerHTML = question.question
-choice1El.innerHTML = question.choices[0].text
-choice2El.innerHTML = question.choices[1].text
-// 진행막대(progress Bar) 보이기
-// 10% ~ 100%, currentNumber : 0 ~ 9
-const persent = (currentNumber + 1) * 10
-progressValueEl.style.width = persent + '%'
+    numberEl.innerHTML = question.number
+    questionEl.innerHTML = question.question
+    choice1El.innerHTML = question.choices[0].text
+    choice2El.innerHTML = question.choices[1].text
+    // 진행막대(progress Bar) 보이기
+    // 10% ~ 100%, currentNumber : 0 ~ 9
+    const persent = (currentNumber + 1) * 10
+    progressValueEl.style.width = persent + '%'
 }
 
 // 함수 호출
@@ -52,13 +52,27 @@ renderQuestion()
 
 // mbti 결과를 담을 변수 선언
 let mbti = ''
-function nextQustion(choiceNumebr){
+function nextQustion(choiceNumebr) {
     const question = questions[currentNumber]
     // 선택한 답안의 questions[0].choices[0].value
     // questions[0].choices[1].value
     // 연속적으로 선택한 값을 이어붙여서 mbti 결과 생성
     mbti = mbti + question.choices[choiceNumebr].value
     console.log('mbti = ' + mbti)
+    // 마지막 질문이면 결과 페이지로 이동
+    if (currentNumber === questions.length - 1) {
+        showResultPage()
+        return
+    }
+
     currentNumber = currentNumber + 1
     renderQuestion()
+}
+
+// 결과 페이지로 이동하는 함수
+function showResultPage() {
+    // 쿼리스트링
+    // ./results.html?mbti=intj
+    // 맨 앞에 있는 .은 (https://127.0.0.1:5500)
+    location.href = './results.html?mbti=' + mbti
 }
